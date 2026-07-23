@@ -3,17 +3,17 @@
         <div class="flex flex-col items-center mb-12">
             <h3 data-i18n="experience.title" class="font-headline-md text-headline-md text-primary mb-6">Experience &amp; Projects</h3>
             <div class="flex p-1 bg-surface-container-high rounded-full w-fit">
-                <button data-i18n="experience.tab_projects" class="px-6 py-2 rounded-full font-label-caps text-label-caps bg-white shadow-sm text-primary transition-all">Projects</button>
-                <button data-i18n="experience.tab_work" class="px-6 py-2 rounded-full font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all">Work</button>
+                <button data-tab="projects" data-i18n="experience.tab_projects" class="px-6 py-2 rounded-full font-label-caps text-label-caps bg-white shadow-sm text-primary transition-all">Projects</button>
+                <button data-tab="work" data-i18n="experience.tab_work" class="px-6 py-2 rounded-full font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all">Work</button>
             </div>
         </div>
 
-        <!-- ===== PROJECTS (Horizontal Scroll) ===== -->
+        <!-- ===== PROJECTS ===== -->
         <div class="flex overflow-x-auto gap-8 pb-8 snap-x snap-mandatory hide-scrollbar" id="tab-projects">
-            <!-- Project 1: Karcis.in -->
+            <!-- Project cards (tetap sama) -->
             <div class="glass-panel bg-white/50 rounded-2xl overflow-hidden hover-scale cursor-pointer group snap-center shrink-0 w-80 md:w-[450px]" onclick="openModal('modal-karcis')">
                 <div class="h-64 overflow-hidden">
-                    <img alt="Karcis.in App" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/assets/uiux_karcis.in.png" />
+                    <img alt="Karcis.in App" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="assets/uiux_karcis.in.png" />
                 </div>
                 <div class="p-6 flex justify-between items-center">
                     <div>
@@ -23,10 +23,9 @@
                     <span class="material-symbols-outlined p-2 rounded-full bg-surface-container-high group-hover:bg-primary group-hover:text-white transition-colors">arrow_forward</span>
                 </div>
             </div>
-            <!-- Project 2: Gym Membership -->
             <div class="glass-panel bg-white/50 rounded-2xl overflow-hidden hover-scale cursor-pointer group snap-center shrink-0 w-80 md:w-[450px]" onclick="openModal('modal-gym')">
                 <div class="h-64 overflow-hidden">
-                    <img alt="Web Gym Membership" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/assets/web_gym.png" />
+                    <img alt="Web Gym Membership" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="assets/web_gym.png" />
                 </div>
                 <div class="p-6 flex justify-between items-center">
                     <div>
@@ -36,7 +35,6 @@
                     <span class="material-symbols-outlined p-2 rounded-full bg-surface-container-high group-hover:bg-primary group-hover:text-white transition-colors">arrow_forward</span>
                 </div>
             </div>
-            <!-- Project 3: Poster Hampers x Stanley -->
             <div class="glass-panel bg-white/50 rounded-2xl overflow-hidden hover-scale cursor-pointer group snap-center shrink-0 w-80 md:w-[450px]" onclick="openModal('modal-stanley')">
                 <div class="h-64 overflow-hidden">
                     <img alt="Poster Hampers x Stanley" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="assets/design_stanley.png" />
@@ -49,7 +47,6 @@
                     <span class="material-symbols-outlined p-2 rounded-full bg-surface-container-high group-hover:bg-primary group-hover:text-white transition-colors">arrow_forward</span>
                 </div>
             </div>
-            <!-- Project 4: Sistem Analisis Motif Batik -->
             <div class="glass-panel bg-white/50 rounded-2xl overflow-hidden hover-scale cursor-pointer group snap-center shrink-0 w-80 md:w-[450px]" onclick="openModal('modal-batik')">
                 <div class="h-64 overflow-hidden">
                     <img alt="Sistem Analisis Motif Batik" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="assets/batik.png" />
@@ -62,7 +59,6 @@
                     <span class="material-symbols-outlined p-2 rounded-full bg-surface-container-high group-hover:bg-primary group-hover:text-white transition-colors">arrow_forward</span>
                 </div>
             </div>
-            <!-- Project 5: SPK Wisata -->
             <div class="glass-panel bg-white/50 rounded-2xl overflow-hidden hover-scale cursor-pointer group snap-center shrink-0 w-80 md:w-[450px]" onclick="openModal('modal-wisata')">
                 <div class="h-64 overflow-hidden">
                     <img alt="SPK Wisata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="assets/wisata1.png" />
@@ -75,7 +71,6 @@
                     <span class="material-symbols-outlined p-2 rounded-full bg-surface-container-high group-hover:bg-primary group-hover:text-white transition-colors">arrow_forward</span>
                 </div>
             </div>
-            <!-- Project 6: Relove App -->
             <div class="glass-panel bg-white/50 rounded-2xl overflow-hidden hover-scale cursor-pointer group snap-center shrink-0 w-80 md:w-[450px]" onclick="openModal('modal-relove')">
                 <div class="h-64 overflow-hidden">
                     <img alt="Relove App" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="assets/relove.png" />
@@ -88,7 +83,6 @@
                     <span class="material-symbols-outlined p-2 rounded-full bg-surface-container-high group-hover:bg-primary group-hover:text-white transition-colors">arrow_forward</span>
                 </div>
             </div>
-            <!-- Project 7: Vinyl.On App -->
             <div class="glass-panel bg-white/50 rounded-2xl overflow-hidden hover-scale cursor-pointer group snap-center shrink-0 w-80 md:w-[450px]" onclick="openModal('modal-vinyl')">
                 <div class="h-64 overflow-hidden">
                     <img alt="Vinyl.On App" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="assets/vinyl.png" />
@@ -103,17 +97,14 @@
             </div>
         </div>
 
-        <!-- Indikator slide -->
         <p class="text-center text-sm text-on-surface-variant mt-2">← slide →</p>
         <br>
 
-        <!-- ===== WORK (Horizontal Scroll) ===== -->
+        <!-- ===== WORK ===== -->
         <div class="hidden flex overflow-x-auto gap-8 pb-8 snap-x snap-mandatory hide-scrollbar" id="tab-work">
-            <!-- Work 1 -->
             <div class="glass-panel bg-white/50 rounded-2xl overflow-hidden hover-scale cursor-pointer group snap-center shrink-0 w-80 md:w-[450px]">
                 <div class="h-48 overflow-hidden relative">
-                    <img alt="Agatra Kreasi Teknologi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-                         src="/assets/Agatra.jpg" />
+                    <img alt="Agatra Kreasi Teknologi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="assets/Agatra.jpg" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                     <div class="absolute bottom-4 left-6">
                         <span data-i18n="work.agatra_date" class="font-label-caps text-label-caps text-white bg-brand-accent px-4 py-1 rounded-full">Jul 2022 - Dec 2022</span>
@@ -125,7 +116,6 @@
                     <p data-i18n="work.agatra_desc" class="font-body-md text-body-md text-on-surface-variant">As a remote Front-End Developer Intern, I contributed to building and maintaining official UI components for Kominfo's Analog-to-Digital TV broadcast migration program (Analog Switch-Off). Using the Angular framework, I ensured that public information was presented intuitively and responsively. Team collaboration and code management were executed in a structured manner via GitLab—utilizing forking and merge request workflows—to uphold the quality standards required for a government-scale project.</p>
                 </div>
             </div>
-            <!-- Work 2 & 3 (opsional) bisa ditambahkan nanti -->
         </div>
     </div>
 </section>

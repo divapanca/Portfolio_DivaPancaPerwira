@@ -220,27 +220,34 @@ function initObserver() {
     document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
 }
 
+// ================================================================
+// TAB SWITCHING (Experience) – FIXED
+// ================================================================
 function initTabEvents() {
     document.addEventListener('click', function(e) {
-        const btn = e.target.closest('#experience button');
+        const btn = e.target.closest('#experience button[data-tab]');
         if (!btn) return;
-        const tabId = btn.innerText.toLowerCase().trim();
+        const tabId = btn.dataset.tab; // ambil dari atribut data-tab
         if (tabId === 'projects' || tabId === 'work') {
-            switchTab(tabId);
+            switchTab(tabId, btn);
         }
     });
 }
 
-function switchTab(tabId) {
+function switchTab(tabId, activeBtn) {
     const container = document.getElementById('experience-container');
     if (!container) return;
+
+    // Tampilkan/sembunyikan tab konten
     const tabs = container.querySelectorAll('[id^="tab-"]');
     tabs.forEach(t => {
         t.classList.toggle('hidden', t.id !== `tab-${tabId}`);
     });
-    const buttons = container.querySelectorAll('button');
+
+    // Update tampilan tombol
+    const buttons = container.querySelectorAll('#experience button[data-tab]');
     buttons.forEach(btn => {
-        const isActive = btn.innerText.toLowerCase().trim() === tabId;
+        const isActive = btn.dataset.tab === tabId;
         btn.classList.toggle('bg-white', isActive);
         btn.classList.toggle('shadow-sm', isActive);
         btn.classList.toggle('text-primary', isActive);
