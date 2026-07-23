@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Diva Panca Perwira - UI/UX Designer</title>
+
+    <!-- Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Tailwind Config (tetap di sini) -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#000000",
+                        "primary-fixed": "#e5e2e1",
+                        "tertiary-container": "#1a1c1c",
+                        background: "#f9f9f9",
+                        "on-secondary-fixed": "#291800",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-container": "#eeeeee",
+                        "surface-tint": "#5f5e5e",
+                        "on-secondary-fixed-variant": "#614004",
+                        "inverse-surface": "#2f3131",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-primary-fixed-variant": "#474646",
+                        error: "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#f0be79",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-surface-variant": "#444748",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-container-low": "#f4f3f3",
+                        "outline-variant": "#c4c7c7",
+                        "surface-dim": "#dadada",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#ffcc85",
+                        "on-background": "#1a1c1c",
+                        "secondary-fixed": "#ffddb2",
+                        secondary: "#7c571c",
+                        "on-primary-container": "#858383",
+                        outline: "#747878",
+                        "on-surface": "#1a1c1c",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#1c1b1b",
+                        "tertiary-fixed": "#e2e2e2",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        tertiary: "#000000",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e2e2e2",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-secondary-container": "#795419",
+                        "on-tertiary-container": "#838484",
+                        "surface-bright": "#f9f9f9",
+                        surface: "#f9f9f9",
+                        "inverse-primary": "#c8c6c5",
+                        "primary-container": "#1c1b1b",
+                        "brand-accent": "#B68A4A"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        "2xl": "1.5rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "stack-sm": "8px",
+                        "margin-desktop": "80px",
+                        "margin-mobile": "24px",
+                        "section-gap": "160px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "container-max": "1440px",
+                        gutter: "24px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { lineHeight: "1.6", letterSpacing: "0", fontWeight: "400" }],
+                        "label-caps": ["12px", { lineHeight: "1", letterSpacing: "0.1em", fontWeight: "600" }],
+                        "headline-md": ["32px", { lineHeight: "1.3", letterSpacing: "-0.02em", fontWeight: "500" }],
+                        "body-md": ["16px", { lineHeight: "1.6", letterSpacing: "0", fontWeight: "400" }],
+                        "display-lg-mobile": ["40px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "display-lg": ["72px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="relative min-h-screen antialiased overflow-x-hidden selection:bg-surface-dim selection:text-primary">
+    
+    <!-- Floating Shapes Background -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="fixed top-0 w-full z-50 bg-surface/50 backdrop-blur-md border-b border-outline-variant/50 shadow-sm">
+        <div class="flex justify-between items-center max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop h-20">
+            <a class="font-headline-md text-headline-md font-bold text-primary tracking-tighter" href="index.html">Diva Portfolio</a>
+            <div class="hidden md:flex gap-8 items-center">
+                <a data-i18n="nav.home" class="text-gray-700 font-medium font-label-caps text-label-caps hover:text-black transition-all duration-300 relative group" href="#">
+                    Home
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-accent transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a data-i18n="nav.about" class="text-gray-700 font-medium font-label-caps text-label-caps hover:text-black transition-all duration-300 relative group" href="#about">
+                    About
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-accent transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a data-i18n="nav.education" class="text-gray-700 font-medium font-label-caps text-label-caps hover:text-black transition-all duration-300 relative group" href="#education">
+                    Education
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-accent transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a data-i18n="nav.experience" class="text-gray-700 font-medium font-label-caps text-label-caps hover:text-black transition-all duration-300 relative group" href="#experience">
+                    Experience
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-accent transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a data-i18n="nav.achievements" class="text-gray-700 font-medium font-label-caps text-label-caps hover:text-black transition-all duration-300 relative group" href="#achievements">
+                    Achievements
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-accent transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a data-i18n="nav.contact" class="text-gray-700 font-medium font-label-caps text-label-caps hover:text-black transition-all duration-300 relative group" href="#contact">
+                    Contact
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-accent transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="lang-toggle" class="font-label-caps text-label-caps text-gray-700 cursor-pointer hover:text-brand-accent transition-colors font-semibold">EN/ID</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN ===== -->
+    <main class="w-full">
+
+        <!-- HERO -->
+        <section class="relative pt-32 pb-24" id="hero">
+            <div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop min-h-[80vh] flex flex-col-reverse md:flex-row items-center gap-12 fade-in-up">
+                <div class="w-full md:w-1/2 flex flex-col gap-6">
+                    <div>
+                        <h1 data-i18n="hero.title" class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Diva Panca Perwira</h1>
+                        <h2 data-i18n="hero.subtitle" class="font-headline-md text-headline-md text-on-surface-variant mt-2">UI/UX Designer | Web Developer</h2>
+                    </div>
+                    <p data-i18n="hero.desc" class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        A Computer Science student at Pakuan University with a strong interest in UI/UX design and Web Development. Possesses 6 months of practical internship experience as a...
+                    </p>
+    <div class="mt-4">
+    <a href="https://drive.google.com/file/d/1-wXAs9Aa8rfNOidxwWGhlpsgIeRP94LA/view?usp=sharing" 
+       target="_blank" 
+       rel="noopener noreferrer">
+        <button class="accent-bg text-white px-8 py-4 rounded-lg font-label-caps text-label-caps hover:bg-primary transition-colors duration-300 flex items-center gap-2">
+            <span class="material-symbols-outlined text-sm">download</span>
+            <span data-i18n="hero.download">Download CV</span>
+        </button>
+    </a>
+</div>
+                </div>
+                <div class="w-full md:w-1/2 flex justify-center md:justify-end">
+                    <div class="w-full max-w-md aspect-[3/4] rounded-2xl overflow-hidden glass-panel p-2 shadow-xl hover-scale">
+                        <img alt="Diva Panca Perwira Profile" class="w-full h-full object-cover rounded-xl filter grayscale hover:grayscale-0 transition-all duration-500" 
+                        src="assets/profile1.jpeg" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS BAR -->
+        <section class="bg-white py-12 border-y border-outline-variant/30">
+            <div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop flex flex-wrap justify-center gap-12 md:gap-24">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-brand-accent/10 flex items-center justify-center text-brand-accent"><span class="material-symbols-outlined">task_alt</span></div>
+                    <div><p data-i18n="stats.projects" class="font-headline-md text-[24px] font-bold text-primary">7+</p><p data-i18n="stats.projects_label" class="font-label-caps text-label-caps text-on-surface-variant">Projects Completed</p></div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-brand-accent/10 flex items-center justify-center text-brand-accent"><span class="material-symbols-outlined">work_history</span></div>
+                    <div><p data-i18n="stats.experience" class="font-headline-md text-[24px] font-bold text-primary">6+</p><p data-i18n="stats.experience_label" class="font-label-caps text-label-caps text-on-surface-variant">Months Experience</p></div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-brand-accent/10 flex items-center justify-center text-brand-accent"><span class="material-symbols-outlined">workspace_premium</span></div>
+                    <div><p data-i18n="stats.awards" class="font-headline-md text-[24px] font-bold text-primary">1+</p><p data-i18n="stats.awards_label" class="font-label-caps text-label-caps text-on-surface-variant">Awards &amp; Certs</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tempat untuk bagian yang dimuat dari file -->
+        <div id="about-container"></div>
+        <div id="education-container"></div>
+        <div id="experience-container"></div>
+        <div id="achievements-container"></div>
+        <div id="contact-container"></div>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-brand-accent border-t border-brand-accent/30 py-stack-lg">
+        <div class="flex flex-col md:flex-row justify-between items-center max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop gap-stack-md">
+            <span data-i18n="footer.copyright" class="font-label-caps text-label-caps text-white font-medium">
+                © 2026 Diva Panca Perwira. Meticulously crafted.
+            </span>
+            <div class="flex gap-4">
+                <!-- LinkedIn -->
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:text-white hover:bg-white/20 hover:scale-110 transition-all duration-300" 
+                   href="https://www.linkedin.com/in/diva-panca-perwira-7212a6275/" 
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <!-- Instagram -->
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:text-white hover:bg-white/20 hover:scale-110 transition-all duration-300" 
+                   href="https://www.instagram.com/perwiradiva/" 
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <!-- WhatsApp -->
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:text-white hover:bg-white/20 hover:scale-110 transition-all duration-300" 
+                   href="https://wa.me/6282147852448" 
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <!-- GitHub -->
+                <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:text-white hover:bg-white/20 hover:scale-110 transition-all duration-300" 
+                   href="https://github.com/divapanca" 
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== MODAL BACKDROP ===== -->
+    <div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300" id="modal-backdrop">
+        <div class="bg-white rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]" id="modal-content">
+            <div class="relative h-64 bg-surface-container shrink-0">
+                <img alt="Project Image" class="w-full h-full object-cover" id="modal-img" src="" />
+                <button class="absolute top-4 right-4 w-10 h-10 bg-white/80 backdrop-blur rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors" onclick="closeModal()">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-8 overflow-y-auto">
+                <h3 class="font-headline-md text-headline-md text-primary mb-2" id="modal-title">Project Title</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-8" id="modal-desc">Deskripsi Project.</p>
+                <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="block w-full py-4 text-center accent-bg text-white rounded-lg font-label-caps text-label-caps hover:bg-primary transition-colors">Visit Project</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="script.js"></script>
+</body>
+</html>
