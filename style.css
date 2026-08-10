@@ -161,3 +161,44 @@ body {
         radial-gradient(circle at 90% 10%, rgba(182, 138, 74, 0.05) 0%, transparent 50%),
         #ffffff;
 }
+
+/* ===== TYPING ANIMATION ===== */
+.typing-wrapper {
+    display: inline-block;
+    min-height: 1.2em;
+}
+
+.typing-text {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #B68A4A;
+    animation: typing 2s steps(20) 1s forwards, blink 0.8s step-end infinite;
+    max-width: 0;
+}
+
+.typing-text.visible {
+    animation: typing 2s steps(20) forwards, blink 0.8s step-end infinite;
+    max-width: 100%;
+}
+
+@keyframes typing {
+    0% { max-width: 0; }
+    100% { max-width: 100%; }
+}
+
+@keyframes blink {
+    0%, 100% { border-color: #B68A4A; }
+    50% { border-color: transparent; }
+}
+
+/* Fade transition antar kata */
+.typing-slide {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    opacity: 0;
+    transform: translateY(5px);
+}
+.typing-slide.active {
+    opacity: 1;
+    transform: translateY(0);
+}

@@ -23,6 +23,10 @@ const translations = {
         'about.bio': 'A Computer Science student at Pakuan University with a strong interest in UI/UX design and Web Development. Possesses 6 months of practical internship experience as a Frontend Developer, with proven expertise in designing web and mobile interfaces. Recognized for strong teamwork, clear communication, and analytical problem-solving skills. Eager to contribute to a dynamic team that prioritizes user experience.',
         'about.contact_label': 'Contact Info',
         'about.soft_label': 'Soft Skills',
+        'about.soft_communication': 'Communication',
+        'about.soft_adaptability': 'Adaptability',
+        'about.soft_problem_solving': 'Problem Solving',
+        'about.soft_teamwork': 'Teamwork',
         'about.hard_label': 'Hard Skills',
         'education.title': 'Education',
         'education.univ_name': 'Universitas Pakuan',
@@ -47,7 +51,8 @@ const translations = {
         'contact.subtitle': 'Let\'s build something great together.',
         'contact.button': 'Chat on WhatsApp',
         'footer.copyright': '© 2026 Diva Panca Perwira. Meticulously crafted.',
-        'modal.visit': 'Visit Project'
+        'modal.visit': 'Visit Project',
+        'hero.projects': 'My Projects'
     },
     id: {
         'nav.home': 'Beranda',
@@ -70,6 +75,10 @@ const translations = {
         'about.bio': 'Mahasiswa Ilmu Komputer di Universitas Pakuan dengan minat besar pada desain UI/UX dan Pengembangan Web. Memiliki pengalaman magang praktis selama 6 bulan sebagai Frontend Developer, dengan keahlian terbukti dalam merancang antarmuka web dan mobile. Diakui karena kerja tim yang kuat, komunikasi yang jelas, dan keterampilan analitis dalam pemecahan masalah. Berkeinginan untuk berkontribusi pada tim dinamis yang mengutamakan pengalaman pengguna.',
         'about.contact_label': 'Info Kontak',
         'about.soft_label': 'Soft Skills',
+        'about.soft_communication': 'Komunikasi',
+        'about.soft_adaptability': 'Adaptabilitas',
+        'about.soft_problem_solving': 'Pemecahan Masalah',
+        'about.soft_teamwork': 'Kerja Sama Tim',
         'about.hard_label': 'Hard Skills',
         'education.title': 'Pendidikan',
         'education.univ_name': 'Universitas Pakuan',
@@ -94,7 +103,8 @@ const translations = {
         'contact.subtitle': 'Mari bangun sesuatu yang hebat bersama.',
         'contact.button': 'Chat di WhatsApp',
         'footer.copyright': '© 2026 Diva Panca Perwira. Dibuat dengan cermat.',
-        'modal.visit': 'Kunjungi Proyek'
+        'modal.visit': 'Kunjungi Proyek',
+        'hero.projects': 'Project Saya',
     }
 };
 
@@ -102,6 +112,22 @@ const translations = {
 // DATA PROJECT
 // ================================================================
 const projectData = {
+    'certiport': {
+        title: '',
+        image: 'assets/htmlcss.jpg',
+        descriptionEn: '',
+        descriptionId: '',
+        link: '#',
+        imageOnly: true
+    },
+    'agatra': {
+        title: '',
+        image: 'assets/PKL_Agatra.jpg',
+        descriptionEn: '',
+        descriptionId: '',
+        link: '#',
+        imageOnly: true
+    },
     'modal-karcis': {
         title: 'Karcis.in App',
         image: 'assets/uiux_karcis.in.png',
@@ -197,8 +223,11 @@ async function loadSections() {
     initObserver();
     initTabEvents();
     initModalEvents();
+    initStatsCounters();
     const savedLang = localStorage.getItem('lang') || 'en';
     applyLanguage(savedLang);
+        // TAMBAHKAN INI:
+    initTypingAnimation();
     
     // ===== PANGGIL DROPDOWN CV DI SINI =====
     // initCvDropdown();
@@ -218,6 +247,41 @@ function initObserver() {
         });
     }, observerOptions);
     document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+}
+
+function initStatsCounters() {
+    const counters = document.querySelectorAll('.stat-number');
+    if (!counters.length) return;
+
+    const observer = new IntersectionObserver((entries, observerInstance) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            const el = entry.target;
+            const target = parseInt(el.dataset.target || '0', 10);
+            const suffix = el.dataset.suffix || '';
+            const duration = 1400;
+            const startTime = performance.now();
+
+            const animate = (currentTime) => {
+                const progress = Math.min((currentTime - startTime) / duration, 1);
+                const easedProgress = 1 - Math.pow(1 - progress, 3);
+                const value = Math.round(target * easedProgress);
+                el.textContent = `${value}${suffix}`;
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    el.textContent = `${target}${suffix}`;
+                }
+            };
+
+            requestAnimationFrame(animate);
+            observerInstance.unobserve(el);
+        });
+    }, { threshold: 0.4 });
+
+    counters.forEach(counter => observer.observe(counter));
 }
 
 // ================================================================
@@ -255,6 +319,9 @@ function switchTab(tabId, activeBtn) {
     });
 }
 
+// ================================================================
+// MODAL
+// ================================================================
 function initModalEvents() {
     document.addEventListener('click', function(e) {
         const trigger = e.target.closest('[onclick^="openModal"]');
@@ -271,7 +338,9 @@ function initModalEvents() {
 
 const backdrop = document.getElementById('modal-backdrop');
 const content = document.getElementById('modal-content');
+const modalImageContainer = document.getElementById('modal-image-container');
 const modalImg = document.getElementById('modal-img');
+const modalBody = document.getElementById('modal-body');
 const modalTitle = document.getElementById('modal-title');
 const modalDesc = document.getElementById('modal-desc');
 const modalLink = document.getElementById('modal-link');
@@ -282,13 +351,57 @@ function openModal(id) {
         console.warn(`Data untuk ${id} tidak ditemukan`);
         return;
     }
-    modalImg.src = data.image || '';
-    modalTitle.innerText = data.title || 'Project Title';
-    const desc = currentLang === 'id' ? data.descriptionId : data.descriptionEn;
-    modalDesc.innerText = desc || data.description || 'Deskripsi project belum diisi.';
-    modalLink.href = data.link || '#';
-    modalLink.textContent = translations[currentLang]['modal.visit'] || 'Visit Project';
 
+    const isCertificate = Boolean(data.imageOnly);
+    
+    // Reset class
+    modalImageContainer.className = 'relative shrink-0';
+    content.className = 'bg-white rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]';
+    modalBody.className = 'p-8 overflow-y-auto';
+    backdrop.className = 'fixed inset-0 z-[100] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300';
+    
+    // Set gambar
+    modalImg.src = data.image || '';
+    modalImg.alt = data.title || 'Certificate Preview';
+    
+    if (isCertificate) {
+        // ===== MODE SERTIFIKAT (Full gambar, tanpa background putih) =====
+        modalImageContainer.className = 'relative shrink-0 w-full h-full flex items-center justify-center p-6';
+        modalImg.className = 'w-auto h-auto max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl';
+        
+        // Sembunyikan body
+        modalBody.classList.add('hidden');
+        
+        // Modal: transparan, tanpa background putih
+        content.className = 'bg-transparent rounded-2xl w-full max-w-6xl overflow-hidden shadow-none transform scale-95 transition-transform duration-300 flex flex-col max-h-[95vh]';
+        
+        // Backdrop lebih gelap
+        backdrop.className = 'fixed inset-0 z-[100] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300 bg-black/80 backdrop-blur-sm';
+        
+    } else {
+        // ===== MODE PROJECT (Normal) =====
+        modalImageContainer.className = 'relative h-64 bg-surface-container shrink-0';
+        modalImg.className = 'w-full h-full object-cover';
+        
+        // Tampilkan body
+        modalBody.classList.remove('hidden');
+        modalTitle.classList.remove('hidden');
+        modalDesc.classList.remove('hidden');
+        modalLink.classList.remove('hidden');
+        
+        // Kembalikan modal ke default
+        content.className = 'bg-white rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]';
+        backdrop.className = 'fixed inset-0 bg-primary/40 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300';
+        
+        // Isi data project
+        modalTitle.innerText = data.title || 'Project Title';
+        const desc = currentLang === 'id' ? data.descriptionId : data.descriptionEn;
+        modalDesc.innerText = desc || data.description || 'Deskripsi project belum diisi.';
+        modalLink.href = data.link || '#';
+        modalLink.textContent = translations[currentLang]['modal.visit'] || 'Visit Project';
+    }
+
+    // Tampilkan modal
     backdrop.classList.remove('hidden');
     setTimeout(() => {
         backdrop.classList.remove('opacity-0');
@@ -299,7 +412,11 @@ function openModal(id) {
 function closeModal() {
     backdrop.classList.add('opacity-0');
     content.classList.add('scale-95');
-    setTimeout(() => backdrop.classList.add('hidden'), 300);
+    setTimeout(() => {
+        backdrop.classList.add('hidden');
+        // Reset backdrop ke default
+        backdrop.className = 'fixed inset-0 bg-primary/40 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300';
+    }, 300);
 }
 
 backdrop.addEventListener('click', (e) => {
@@ -316,6 +433,62 @@ document.addEventListener('click', function(e) {
         applyLanguage(newLang);
     }
 });
+
+// ================================================================
+// TYPING ANIMATION (H2 Auto Change)
+// ================================================================
+function initTypingAnimation() {
+    const textElement = document.getElementById('typing-text');
+    if (!textElement) return;
+
+    const words = ['UI/UX Designer', 'Web Developer', 'Front-End Developer'];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let currentText = '';
+    let timeoutId = null;
+
+    function typeEffect() {
+        const fullWord = words[wordIndex];
+        
+        if (isDeleting) {
+            currentText = fullWord.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            currentText = fullWord.substring(0, charIndex + 1);
+            charIndex++;
+        }
+
+        textElement.textContent = currentText;
+
+        // Update data-i18n agar terjemahan tetap berfungsi
+        // Tapi karena ini dinamis, kita skip data-i18n untuk elemen ini
+
+        if (!isDeleting && charIndex === fullWord.length) {
+            // Selesai mengetik, tunggu sebentar lalu hapus
+            timeoutId = setTimeout(() => {
+                isDeleting = true;
+                typeEffect();
+            }, 2000);
+        } else if (isDeleting && charIndex === 0) {
+            // Selesai menghapus, pindah ke kata berikutnya
+            isDeleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            timeoutId = setTimeout(typeEffect, 500);
+        } else {
+            // Lanjut mengetik atau menghapus
+            const speed = isDeleting ? 40 : 80;
+            timeoutId = setTimeout(typeEffect, speed);
+        }
+    }
+
+    // Mulai efek
+    setTimeout(typeEffect, 500);
+}
+
+// Panggil di dalam loadSections atau setelah DOM ready
+// Tambahkan di akhir fungsi loadSections():
+// initTypingAnimation();
 
 // ================================================================
 // DROPDOWN CV
